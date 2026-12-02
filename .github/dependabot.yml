@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       npm-patch-and-minor:
         patterns:
@@ -28,12 +28,16 @@ updates:
         versions: [">=7.0.0"]
       - dependency-name: vitest
         versions: [">=5.0.0"]
-    open-pull-requests-limit: 5
+      - dependency-name: "@wdio/*"
+        versions: [">=10.0.0"]
+      - dependency-name: markdown-it
+        versions: [">=15.0.0"]
+    open-pull-requests-limit: 3
 
   - package-ecosystem: cargo
     directory: /src-tauri
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       cargo-patch-and-minor:
         patterns:
@@ -46,13 +50,16 @@ updates:
         versions: [">=0.11.0"]
       - dependency-name: base64
         versions: [">=0.23.0"]
-    open-pull-requests-limit: 5
+      - dependency-name: minisign-verify
+        versions: [">=0.3.0"]
+    open-pull-requests-limit: 3
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns:
           - "*"
+    open-pull-requests-limit: 3
